@@ -44,7 +44,7 @@ class EditorialController extends Controller
         $editorial->email = $request->input('email');
         $editorial->status = 1;
         $editorial->save();
-        return redirect()->route('editoriales.index')->with(array(
+        return redirect()->route('editoriales.create')->with(array(
             'message' => 'La Editorial se ha guardado correctamente'
         ));
     }
