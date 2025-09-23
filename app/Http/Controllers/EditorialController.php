@@ -63,6 +63,10 @@ class EditorialController extends Controller
     public function edit(string $id)
     {
         //
+        $editorial = Editorial::findOrFail($id);
+        return view('editorial.edit', array(
+            'editorial' => $editorial
+        ));
     }
 
     /**
@@ -71,6 +75,19 @@ class EditorialController extends Controller
     public function update(Request $request, string $id)
     {
         //
+        $this->validate($request, [
+            'name' => 'required|min:5',
+            'address' => 'required',
+            'email' => 'required'
+        ]);
+        $editorial = Editorial::findOrFail($id);
+        $editorial->name = $request->input('name');
+        $editorial->address = $request->input('address');
+        $editorial->email = $request->input('email');
+        $editorial->save();
+        return redirect()->route('editoriales.index')->with(array(
+            'message' => 'La editorial se ha actualizado correctamente'
+        ));
     }
 
     /**
